@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fale Conosco - SRE Gurupi</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="content-wrapper">
+        <header>
+            <nav class="navbar">
+                <div class="logo">
+                    <img src="images/sre-logo.png" alt="SRE Logo" class="sre-logo">
+                    <a href="https://www.instagram.com/dregurupi/" target="_blank" class="social-media-link">
+                        <img src="images/instagram.jpeg" alt="Instagram SRE Gurupi" class="instagram-icon">
+                        @dregurupi
+                    </a>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="Equipe.html">Equipe</a></li>
+                    <li><a href="nossa-missao.html">Nossa Missão</a></li>
+                    <li><a href="sistemas-e-plataformas.html">Sistemas e Plataformas</a></li>
+                    <li><a href="contato.html">Fale Conosco</a></li>
+                    <li><a href="A-origem-do-curriculo-digital.html">A Origem do Currículo Digital</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <div class="page-container">
+            <main>
+                <section class="contact-section">
+                    <h1>FALE CONOSCO</h1>
+                    <h2>ASSESSORIA DE CURRÍCULO DE GURUPI</h2>
+                    
+                    <form class="contact-form" name="contact" method="POST">
+                        
+                        <div class="form-group">
+                            <label for="nome">Nome Completo *</label>
+                            <input type="text" id="nome" name="nome" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="data">Data</label>
+                            <input type="date" id="data" name="data">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="municipio-opcao">Município da SRE Gurupi?</label>
+                            <select id="municipio-opcao" name="municipio-opcao" required>
+                                <option value="">Selecione uma opção</option>
+                                <option value="sim">Sim</option>
+                                <option value="nao">Não</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group" id="municipios-sre" style="display: none;">
+                            <label for="municipio-lista">Selecione o Município</label>
+                            <select id="municipio-lista" name="municipio-lista">
+                                <option value="">Selecione o município</option>
+                                <option value="Aliança do Tocantins">Aliança do Tocantins</option>
+                                <option value="Alvorada">Alvorada</option>
+                                <option value="Araguaçu">Araguaçu</option>
+                                <option value="Cariri do Tocantins">Cariri do Tocantins</option>
+                                <option value="Crixás do Tocantins">Crixás do Tocantins</option>
+                                <option value="Dueré">Dueré</option>
+                                <option value="Figueirópolis">Figueirópolis</option>
+                                <option value="Formoso do Araguaia">Formoso do Araguaia</option>
+                                <option value="Gurupi">Gurupi</option>
+                                <option value="Jaú do Tocantins">Jaú do Tocantins</option>
+                                <option value="Palmeirópolis">Palmeirópolis</option>
+                                <option value="Peixe">Peixe</option>
+                                <option value="Sandolândia">Sandolândia</option>
+                                <option value="São Salvador do Tocantins">São Salvador do Tocantins</option>
+                                <option value="São Valério da Natividade">São Valério da Natividade</option>
+                                <option value="Sucupira">Sucupira</option>
+                                <option value="Talismã">Talismã</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group" id="outro-municipio" style="display: none;">
+                            <label for="municipio-texto">Digite o Município</label>
+                            <input type="text" id="municipio-texto" name="municipio-texto">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="escola">Escola</label>
+                            <input type="text" id="escola" name="escola">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="telefone">Telefone</label>
+                            <input type="tel" id="telefone" name="telefone">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">E-mail</label>
+                            <input type="email" id="email" name="email">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="area">Área</label>
+                            <select id="area" name="area">
+                                <option value="">Selecione uma área</option>
+                                <option value="linguagens">Linguagens</option>
+                                <option value="matematica">Matemática</option>
+                                <option value="ciencias">Ciências da Natureza</option>
+                                <option value="humanas">Humanas</option>
+                                <option value="pedagogo">Pedagogo</option>
+                                <option value="outros">Outros</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="mensagem">Mensagem</label>
+                            <textarea id="mensagem" name="mensagem" rows="5"></textarea>
+                        </div>
+
+                        <button type="submit">Enviar</button>
+                    </form>
+                    
+                    <div style="text-align: center; margin-top: 2rem; padding: 1rem; background: rgba(255, 255, 255, 0.8); border-radius: 8px;">
+                        <p style="margin-bottom: 0.5rem; font-size: 0.9rem; color: #666;">
+                            <strong>Para administradores:</strong>
+                        </p>
+                        <a href="admin.html" style="color: var(--primary-color); text-decoration: none; font-weight: 600;">
+                            📊 Ver mensagens recebidas
+                        </a>
+                    </div>
+                </section>
+            </main>
+        </div>
+
+        <footer>
+            <p>&copy; 2025 SRE Gurupi - Todos os direitos reservados</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+
+    <!-- Firebase Config -->
+    <script src="firebase-config.js"></script>
+    
+    <!-- Firebase SDK -->
+    <script type="module">
+        // Import the functions you need from the SDKs you need
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js";
+        import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-firestore.js";
+
+        console.log('Iniciando configuração do Firebase...');
+        console.log('Configuração disponível:', window.firebaseConfig);
+
+        // Initialize Firebase
+        const app = initializeApp(window.firebaseConfig);
+        console.log('App Firebase inicializado:', app);
+        
+        const db = getFirestore(app);
+        console.log('Firestore inicializado:', db);
+
+        // Make Firebase available globally
+        window.db = db;
+        window.addDoc = addDoc;
+        window.collection = collection;
+        
+        console.log('Firebase disponível globalmente:', {
+            db: !!window.db,
+            addDoc: !!window.addDoc,
+            collection: !!window.collection
+        });
+    </script>
+
+</body>
+</html> 

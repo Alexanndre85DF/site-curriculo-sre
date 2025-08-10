@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - SRE Gurupi</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .admin-container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .contato-item {
+            border: 1px solid #ddd;
+            margin: 1rem 0;
+            padding: 1rem;
+            border-radius: 8px;
+            background: #f9f9f9;
+        }
+        
+        .contato-item h3 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+        
+        .contato-item p {
+            margin: 0.25rem 0;
+        }
+        
+        .local-badge {
+            background: #ff6b6b;
+            color: white;
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            margin-left: 0.5rem;
+        }
+        
+        .clear-btn {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-bottom: 1rem;
+        }
+        
+        .clear-btn:hover {
+            background: #c82333;
+        }
+    </style>
+</head>
+<body>
+    <div class="content-wrapper">
+        <header>
+            <nav class="navbar">
+                <div class="logo">
+                    <img src="images/sre-logo.png" alt="SRE Logo" class="sre-logo">
+                    <a href="https://www.instagram.com/dregurupi/" target="_blank" class="social-media-link">
+                        <img src="images/instagram.jpeg" alt="Instagram SRE Gurupi" class="instagram-icon">
+                        @dregurupi
+                    </a>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="Equipe.html">Equipe</a></li>
+                    <li><a href="nossa-missao.html">Nossa Missão</a></li>
+                    <li><a href="sistemas-e-plataformas.html">Sistemas e Plataformas</a></li>
+                    <li><a href="contato.html">Fale Conosco</a></li>
+                    <li><a href="A-origem-do-curriculo-digital.html">A Origem do Currículo Digital</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <div class="page-container">
+            <main>
+                <div class="admin-container">
+                    <h1>Administração - Mensagens Recebidas</h1>
+                    <button class="clear-btn" onclick="limparDados()">Limpar Todos os Dados Locais</button>
+                    <div id="contatos-container">
+                        <p>Carregando...</p>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <footer>
+            <p>&copy; 2025 SRE Gurupi - Todos os direitos reservados</p>
+        </footer>
+    </div>
+
+    <script>
+        function carregarContatos() {
+            const contatos = JSON.parse(localStorage.getItem('contatos') || '[]');
+            const container = document.getElementById('contatos-container');
+            
+            if (contatos.length === 0) {
+                container.innerHTML = '<p>Nenhuma mensagem encontrada.</p>';
+                return;
+            }
+            
+            let html = '';
+            contatos.forEach((contato, index) => {
+                html += `
+                    <div class="contato-item">
+                        <h3>${contato.nome || 'Sem nome'} ${contato.salvoLocalmente ? '<span class="local-badge">Local</span>' : ''}</h3>
+                        <p><strong>Data:</strong> ${contato.data || 'Não informada'}</p>
+                        <p><strong>Email:</strong> ${contato.email || 'Não informado'}</p>
+                        <p><strong>Telefone:</strong> ${contato.telefone || 'Não informado'}</p>
+                        <p><strong>Município:</strong> ${contato.municipio || 'Não informado'}</p>
+                        <p><strong>Escola:</strong> ${contato.escola || 'Não informada'}</p>
+                        <p><strong>Área:</strong> ${contato.area || 'Não informada'}</p>
+                        <p><strong>Mensagem:</strong> ${contato.mensagem || 'Sem mensagem'}</p>
+                        <p><strong>Enviado em:</strong> ${new Date(contato.timestamp || contato.id).toLocaleString()}</p>
+                        <button onclick="removerContato(${index})" style="background: #dc3545; color: white; border: none; padding: 0.3rem 0.8rem; border-radius: 3px; cursor: pointer;">Remover</button>
+                    </div>
+                `;
+            });
+            
+            container.innerHTML = html;
+        }
+        
+        function removerContato(index) {
+            const contatos = JSON.parse(localStorage.getItem('contatos') || '[]');
+            contatos.splice(index, 1);
+            localStorage.setItem('contatos', JSON.stringify(contatos));
+            carregarContatos();
+        }
+        
+        function limparDados() {
+            if (confirm('Tem certeza que deseja limpar todos os dados locais?')) {
+                localStorage.removeItem('contatos');
+                carregarContatos();
+            }
+        }
+        
+        // Carregar dados quando a página carregar
+        document.addEventListener('DOMContentLoaded', carregarContatos);
+    </script>
+</body>
+</html> 
